@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100d16">
+    <meta name="description" content="A thoughtful, beginner-friendly game of Go. Play locally against a CPU or a friend.">
+    <title>GO: The Way of the Stone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="wordmark" href="#" id="home-link" aria-label="Go to main menu">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>GO</strong><small>THE WAY OF THE STONE</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="save-state" id="save-state" aria-live="polite">Progress saved locally</span>
+        <button class="icon-button" id="open-share" type="button" aria-label="Share this game" title="Share">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.5-4.5M8.2 13.2l7.5 4.5"/></svg>
+        </button>
+        <button class="icon-button" id="open-settings" type="button" aria-label="Open settings" title="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view menu-view" id="menu-view">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> AN ANCIENT GAME, PLAYED YOUR WAY</p>
+          <h1>Find your way<br>through <em>the lines.</em></h1>
+          <p class="hero-description">A quiet mind. A wooden board. Infinite possibility.<br>Begin with one stone.</p>
+        </div>
+
+        <div class="menu-layout">
+          <div class="mode-list" aria-label="Game modes">
+            <button class="mode-card selected" type="button" data-mode="cpu">
+              <span class="mode-icon">◎</span><span class="mode-copy"><strong>Play vs CPU</strong><small>Practice at your own pace</small></span><span class="mode-arrow">↗</span>
+            </button>
+            <button class="mode-card" type="button" data-mode="friend">
+              <span class="mode-icon">◉</span><span class="mode-copy"><strong>Play with a friend</strong><small>Pass the board, take turns</small></span><span class="mode-arrow">↗</span>
+            </button>
+            <button class="mode-card" type="button" data-mode="learn">
+              <span class="mode-icon">⌘</span><span class="mode-copy"><strong>Learn Go</strong><small>A gentle, interactive introduction</small></span><span class="mode-arrow">↗</span>
+            </button>
+            <button class="mode-card" type="button" data-mode="manual">
+              <span class="mode-icon">▤</span><span class="mode-copy"><strong>Field guide</strong><small>Rules, terms & quick reference</small></span><span class="mode-arrow">↗</span>
+            </button>
+          </div>
+
+          <div class="setup-card" id="setup-card">
+            <div class="setup-heading"><span class="eyebrow">NEW MATCH</span><span class="online-dot"></span></div>
+            <div id="cpu-options">
+              <label class="field-label" for="board-size">Board size</label>
+              <div class="segmented-control" id="board-size">
+                <button type="button" data-size="9">9 × 9</button>
+                <button type="button" data-size="13">13 × 13</button>
+                <button type="button" data-size="19" class="active">19 × 19</button>
+              </div>
+              <label class="field-label" for="difficulty">CPU strength <span id="level-value">Level 5</span></label>
+              <input id="difficulty" type="range" min="1" max="20" value="5">
+              <div class="range-scale"><span>BEGINNER</span><span>MAX LOCAL</span></div>
+              <p class="cpu-disclaimer" id="cpu-disclaimer">A learning-friendly heuristic, not a dedicated Go engine.</p>
+              <label class="field-label" for="player-color">Play as</label>
+              <select id="player-color" class="select-control">
+                <option value="1">Black · play first</option>
+                <option value="2">White · let CPU open</option>
+              </select>
+            </div>
+            <div id="friend-options" hidden>
+              <label class="field-label" for="friend-board-size">Board size</label>
+              <select id="friend-board-size" class="select-control">
+                <option value="9">9 × 9 · quick game</option>
+                <option value="13">13 × 13</option>
+                <option value="19" selected>19 × 19</option>
+              </select>
+              <div class="local-note"><span>♙</span><p><strong>Local pass-and-play</strong><br>Take turns on the same device. Online rooms are not enabled: this static GitHub Pages game has no multiplayer server.</p></div>
+            </div>
+            <button class="primary-button" id="start-game" type="button"><span>Begin your game</span><span>→</span></button>
+            <p class="setup-footnote"><span>✦</span> No sign-up. Your progress stays on this device.</p>
+          </div>
+        </div>
+
+        <section class="progress-strip" aria-label="Player progress">
+          <div><span class="progress-label">YOUR RATING</span><strong id="player-rating">1000</strong><small>practice rating</small></div>
+          <div><span class="progress-label">RECORD</span><strong><span id="wins-count">0</span><i>–</i><span id="losses-count">0</span></strong><small>wins · losses</small></div>
+          <div><span class="progress-label">GAMES PLAYED</span><strong id="games-count">0</strong><small>on this device</small></div>
+          <div><span class="progress-label">ACHIEVEMENTS</span><strong id="achievement-count">0 <small>/ 5</small></strong><small id="achievement-label">First stone awaits</small></div>
+        </section>
+        <section class="history-strip" aria-label="Recent match history">
+          <div class="history-strip-heading"><span class="progress-label">RECENT MATCHES</span><span class="progress-label">SAVED ON THIS DEVICE</span></div>
+          <div class="match-history" id="match-history"><span class="history-empty">Your completed games will be remembered here.</span></div>
+          <div class="achievement-list" id="achievement-list" aria-label="Achievements"></div>
+        </section>
+        <footer class="menu-footer"><span>EST. 4TH CENTURY BCE</span><span>BADUK · WÉIQÍ · GO</span><span>MADE FOR THE LOVE OF THE GAME</span></footer>
+      </section>
+
+      <section class="view game-view" id="game-view" hidden>
+        <div class="game-topbar">
+          <button class="text-button" id="back-to-menu" type="button"><span>←</span> MENU</button>
+          <div class="game-title"><span class="eyebrow" id="game-mode-label">CPU MATCH</span><strong id="game-title-detail">19 × 19 · Level 5</strong></div>
+          <button class="icon-button manual-toggle" id="toggle-manual" type="button" aria-expanded="false" aria-controls="manual-drawer" title="Open field guide" aria-label="Open field guide">▤</button>
+        </div>
+        <div class="game-layout">
+          <section class="board-column" aria-label="Go board and controls">
+            <div class="player-bar">
+              <div class="player-chip current" id="black-player-chip"><span class="stone black-stone"></span><span><strong id="black-player-name">You</strong><small>BLACK</small></span><b id="black-captures">0</b></div>
+              <div class="turn-indicator"><span class="turn-dot" id="turn-dot"></span><span id="turn-label">Black to play</span></div>
+              <div class="player-chip" id="white-player-chip"><span class="stone white-stone"></span><span><strong id="white-player-name">CPU</strong><small>WHITE</small></span><b id="white-captures">0</b></div>
+            </div>
+            <div class="board-card">
+              <div class="board-heading"><span id="board-caption">THE BOARD</span><span class="board-score" id="score-label">AREA  ·  B 0  /  W 7.5</span></div>
+              <div class="board-outer">
+                <div class="coordinate-top" id="coordinate-top" aria-hidden="true"></div>
+                <div class="board-main">
+                  <div class="coordinate-side" id="coordinate-side" aria-hidden="true"></div>
+                  <div class="go-board" id="go-board" role="grid" aria-label="Go board"></div>
+                </div>
+              </div>
+              <div class="board-legend"><span><i class="legend-dot black-legend"></i> BLACK</span><span><i class="legend-dot white-legend"></i> WHITE</span><span class="territory-key"><i class="territory-swatch"></i> TERRITORY</span></div>
+            </div>
+            <div class="game-controls">
+              <button class="control-button" id="pass-button" type="button"><span>Ⅱ</span> Pass</button>
+              <button class="control-button" id="undo-button" type="button"><span>↶</span> Undo</button>
+              <button class="control-button" id="hint-button" type="button"><span>✧</span> Hint</button>
+              <button class="control-button danger-button" id="resign-button" type="button"><span>⚑</span> Resign</button>
+              <button class="control-button" id="restart-button" type="button"><span>⟳</span> Restart</button>
+            </div>
+            <div class="assist-message" id="assist-message" aria-live="polite" hidden></div>
+          </section>
+          <aside class="game-aside">
+            <section class="aside-card score-card">
+              <div class="aside-heading"><span>LIVE AREA ESTIMATE</span><span class="live-pill">LIVE</span></div>
+              <div class="score-row"><span><i class="legend-dot black-legend"></i> Black</span><strong id="black-score">0</strong></div>
+              <div class="score-row"><span><i class="legend-dot white-legend"></i> White <small>+7.5 komi</small></span><strong id="white-score">7.5</strong></div>
+              <div class="score-meter"><span id="score-meter-black"></span><span id="score-meter-white"></span></div>
+              <p class="score-note">Chinese area scoring · living stones + surrounded empty points.</p>
+            </section>
+            <section class="aside-card">
+              <div class="aside-heading"><span>MOVE HISTORY</span><span id="move-count">0 MOVES</span></div>
+              <ol class="move-history" id="move-history"><li class="history-empty">Your first stone starts the story.</li></ol>
+            </section>
+            <section class="aside-card assistance-card">
+              <div class="aside-heading"><span>BEGINNER ASSIST</span><label class="switch"><input id="assist-toggle" type="checkbox" checked><span></span></label></div>
+              <label class="assist-option"><input id="legal-toggle" type="checkbox"><span>Show legal moves</span></label>
+              <label class="assist-option"><input id="liberty-toggle" type="checkbox"><span>Show group liberties</span></label>
+              <p class="assist-note">Choose a helper when you want it. The board stays calm by default.</p>
+            </section>
+            <section class="aside-card cpu-note-card" id="game-cpu-note">
+              <span class="note-icon">✧</span><p id="cpu-note-text">CPU strength is a local heuristic. Play for practice, not rank.</p>
+            </section>
+          </aside>
+        </div>
+
+        <aside class="manual-drawer" id="manual-drawer" aria-label="Go field guide" hidden>
+          <div class="drawer-header"><div><span class="eyebrow">FIELD GUIDE</span><h2>The way of Go</h2></div><button class="icon-button" id="close-manual" type="button" aria-label="Close field guide">×</button></div>
+          <div class="manual-content">
+            <p class="manual-lead">Go is a strategy game in which two players place black and white stones on a board. The objective is to control more territory than the opponent.</p>
+            <h3>How to play</h3>
+            <ol class="simple-rules">
+              <li>Black plays first. Take turns placing one stone on an empty intersection.</li>
+              <li>Stones stay where they are. Surround enemy stones to capture them.</li>
+              <li>Empty space surrounded by your stones is territory.</li>
+              <li>Two consecutive passes end the game. Highest area score wins.</li>
+            </ol>
+            <h3>Liberties <span class="term-tag">AIR</span></h3>
+            <p>Empty intersections directly beside a stone are its liberties. Connected stones share liberties.</p>
+            <div class="manual-diagram"><span>· · · · ·</span><span>· · ● · ·</span><span>· ● <b>○</b> ● ·</span><span>· · ● · ·</span><span>· · · · ·</span><small>White has one liberty left: the highlighted point.</small></div>
+            <h3>Capturing &amp; suicide</h3>
+            <p>A group with zero liberties is removed. You cannot play into a group with no liberties yourself—unless that move captures enemy stones first.</p>
+            <h3>Ko</h3><p>You cannot immediately recreate the board position from just before. Play elsewhere first.</p>
+            <h3>Territory &amp; scoring</h3><p>We use Chinese area scoring: each living stone and each surrounded empty point is one point. White receives <strong>7.5 komi</strong> to balance Black moving first. Captured stones do not add points under area scoring.</p>
+            <h3>Passing</h3><p>Pass when neither player has a useful move left. Two passes in a row finish the game. You may resign at any time.</p>
+            <h3>Quick glossary</h3><dl class="glossary" id="glossary-list"></dl>
+            <div class="quick-reference"><strong>THINK: LIBERTIES · CONNECTIONS · TERRITORY</strong><span>Look for your own weak groups before you attack.</span></div>
+          </div>
+        </aside>
+        <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+      </section>
+
+      <section class="view tutorial-view" id="tutorial-view" hidden>
+        <div class="tutorial-heading"><button class="text-button" id="tutorial-back" type="button">← BACK</button><span class="eyebrow">LEARN GO · IN FIVE QUIET STEPS</span></div>
+        <div class="tutorial-card">
+          <div class="lesson-count" id="lesson-count">LESSON 01 / 05</div>
+          <h1 id="lesson-title">The board</h1>
+          <div class="lesson-diagram" id="lesson-diagram" aria-label="Go rules diagram"></div>
+          <p class="lesson-challenge" id="lesson-challenge" aria-live="polite" hidden></p>
+          <p class="lesson-text" id="lesson-text"></p>
+          <div class="lesson-prompt"><span>TRY THIS</span><p id="lesson-prompt"></p></div>
+          <div class="lesson-footer"><div class="lesson-dots" id="lesson-dots" aria-label="Lesson progress"></div><button class="primary-button" id="next-lesson" type="button">Next lesson <span>→</span></button></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="settings-dialog" id="settings-dialog">
+      <form method="dialog" class="settings-inner">
+        <div class="drawer-header"><div><span class="eyebrow">PREFERENCES</span><h2>Make it yours</h2></div><button class="icon-button" value="close" aria-label="Close settings">×</button></div>
+        <label class="setting-row"><span><strong>Sound</strong><small>Soft tone on stone placement</small></span><input id="sound-toggle" type="checkbox" checked></label>
+        <label class="setting-row"><span><strong>Stone animation</strong><small>Subtle placement and capture motion</small></span><input id="animation-toggle" type="checkbox" checked></label>
+        <label class="setting-row"><span><strong>Board coordinates</strong><small>Show row and column labels</small></span><input id="coordinates-toggle" type="checkbox"></label>
+        <label class="field-label" for="theme-select">Board finish</label>
+        <select id="theme-select" class="select-control"><option value="warm">Warm cedar</option><option value="night">Midnight lacquer</option></select>
+        <label class="field-label" for="settings-board-size">Default board size</label>
+        <select id="settings-board-size" class="select-control"><option value="9">9 × 9</option><option value="13">13 × 13</option><option value="19">19 × 19</option></select>
+        <button class="primary-button settings-done" value="close">Done <span>→</span></button>
+      </form>
+    </dialog>
+
+    <dialog class="share-dialog" id="share-dialog">
+      <div class="share-inner">
+        <div class="drawer-header">
+          <div><span class="eyebrow">PASS IT ON</span><h2>Share the game</h2></div>
+          <button class="icon-button" id="close-share" type="button" aria-label="Close share options">×</button>
+        </div>
+        <p class="share-description">Share the standalone Go game or open its source repository.</p>
+        <label class="field-label" for="share-link-value">PLAYABLE GO LINK</label>
+        <div class="share-link-row">
+          <input id="share-link-value" type="url" readonly value="https://shivam-peace.github.io/way-of-the-stone/">
+          <button class="secondary-button" id="copy-share-link" type="button">Copy</button>
+        </div>
+        <a class="primary-button share-open-link" id="open-live-game" href="https://shivam-peace.github.io/way-of-the-stone/" target="_blank" rel="noopener noreferrer">Open Go in browser <span>↗</span></a>
+        <button class="secondary-button share-native-button" id="native-share" type="button">Share…</button>
+        <a class="repository-link" id="share-repository" href="https://github.com/Shivam-peace/way-of-the-stone" target="_blank" rel="noopener noreferrer">View Shivam-peace/way-of-the-stone on GitHub ↗</a>
+        <p class="share-note">This standalone game is published from the <code>main</code> branch of its own repository.</p>
+      </div>
+    </dialog>
+
+    <dialog class="result-dialog" id="result-dialog">
+      <div class="result-inner">
+        <span class="result-kicker" id="result-kicker">GAME COMPLETE</span>
+        <div class="result-stone"><span class="stone black-stone"></span><span class="stone white-stone"></span></div>
+        <h2 id="result-title">A well-played game.</h2>
+        <p id="result-message"></p>
+        <div class="result-score"><span>BLACK <strong id="result-black">0</strong></span><span>WHITE <strong id="result-white">0</strong></span></div>
+        <div class="result-actions"><button class="primary-button" id="play-again" type="button">Play again <span>→</span></button><button class="secondary-button" id="result-menu" type="button">Main menu</button></div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
