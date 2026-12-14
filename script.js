@@ -5,7 +5,7 @@ import { glossary, tutorialLessons } from "./tutorial.js";
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const STORAGE_KEY = "way-of-the-stone:v1";
-const GAME_SHARE_URL = "https://shivam-peace.github.io/way-of-the-stone/";
+const GAME_SHARE_URL = "https://shivam-peace.github.io/way-of-the-stone/?share=2";
 const REPOSITORY_URL = "https://github.com/Shivam-peace/way-of-the-stone";
 const LETTERS = "ABCDEFGHJKLMNOPQRST";
 const DEFAULT_SETTINGS = { size: 19, level: 5, playerColor: BLACK, sound: true, animation: true, coordinates: false, theme: "warm" };
